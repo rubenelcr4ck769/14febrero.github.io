@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 🐧💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image:url("corazones.jpg");
+    background-size:cover;
+    background-position:center;
+    font-family: 'Pacifico', cursive;
+    overflow:hidden;
+}
+
+.contenedor{
+    background: rgba(255,255,255,0.92);
+    padding:30px;
+    border-radius:30px;
+    text-align:center;
+    max-width:420px;
+    transition: transform 0.6s ease;
+}
+
+.zoom{
+    transform: scale(1.15);
+}
+
+h1{
+    color:#e60073;
+    font-size:32px;
+}
+
+button{
+    padding:14px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.si{
+    background:#ff4d88;
+    color:white;
+}
+
+.no{
+    background:#ccc;
+    position:relative;
+}
+
+#mensaje-si{
+    display:none;
+    font-size:34px;
+    color:#cc0066;
+    margin-top:20px;
+}
+
+#mensaje-no{
+    display:none;
+    font-size:30px;
+    color:#444;
+    margin-top:20px;
+}
+
+.pinguino{
+    position:absolute;
+    font-size:34px;
+    animation: caer linear forwards;
+}
+
+@keyframes caer{
+    0%{
+        transform:translateY(-50px);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor" id="contenedor">
+    <h1>¿Quieres ser mi San Valentín? 🐧💘</h1>
+
+    <div id="botones">
+        <button class="si" onclick="aceptar()">Sí 💖</button>
+        <button class="no" id="btnNo" onmouseover="huir()" onclick="rechazar()">No 😢</button>
+    </div>
+
+    <div id="mensaje-si">
+        🐧💖🐧💖🐧💖<br><br>
+        TE AMO DEMASIADO 💕<br><br>
+        Te espero este sábado para pasar<br>
+        San Valentín juntos 💌🐧
+    </div>
+
+    <div id="mensaje-no">
+        😢💔<br><br>
+        Por favor di que sí 🥺
+        <br><br>
+        <button class="si" onclick="aceptar()">Sí 😳💖</button>
+    </div>
+</div>
+
+<!-- 🎵 Música -->
+<audio id="musica" loop>
+    <source src="entre_canibales.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+let musicaIniciada = false;
+
+function iniciarMusica(){
+    if(!musicaIniciada){
+        musica.volume = 0.7;
+        musica.play().catch(()=>{});
+        musicaIniciada = true;
+    }
+}
+
+function aceptar(){
+    iniciarMusica();
+
+    document.getElementById("botones").style.display="none";
+    document.getElementById("mensaje-no").style.display="none";
+    document.getElementById("mensaje-si").style.display="block";
+    document.getElementById("contenedor").classList.add("zoom");
+
+    if(navigator.vibrate){
+        navigator.vibrate([200,100,200]);
+    }
+
+    lluviaPinguinos();
+}
+
+function rechazar(){
+    iniciarMusica();
+
+    document.getElementById("botones").style.display="none";
+    document.getElementById("mensaje-no").style.display="block";
+}
+
+function huir(){
+    const btn = document.getElementById("btnNo");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function lluviaPinguinos(){
+    for(let i=0;i<50;i++){
+        const e = document.createElement("div");
+        e.className="pinguino";
+        e.innerText = Math.random() > 0.5 ? "🐧" : "💖";
+        e.style.left = Math.random()*window.innerWidth+"px";
+        e.style.animationDuration = (2+Math.random()*3)+"s";
+        document.body.appendChild(e);
+
+        setTimeout(()=>e.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
